@@ -24,7 +24,9 @@
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
 #include "dMagnetic2_engine.h"
 #include "dMagnetic2_errorcodes.h"
 #include "dMagnetic2_graphics.h"
@@ -34,14 +36,14 @@
 int main(int argc,char** argv)
 {
 	int nodoc=1;
-	// TODO: this is still a bit too magic
 	void *pMagBuf;
-	void *pGfxBuf;
 	void *pGfxBuf;
 	void *hEngine;
 	void *hGraphics;
 	void *pTmpBuf;	// TODO ELIMINATE THE TMPBUF
+	tdMagnetic2_game_meta meta;
 
+	// TODO: this is still a bit too magic
 	pMagBuf=malloc(DMAGNETIC2_MAX_MAGSIZE);
 	pGfxBuf=malloc(DMAGNETIC2_MAX_GFXSIZE);
 
@@ -54,12 +56,11 @@ int main(int argc,char** argv)
 		char *filename2=NULL;
 		char *filename3=NULL;
 		void *hLoader;
-		pGfxBuf,tdMagnetic2_game_meta meta;
 
 
-		if (argc>=2) filename1=&argv[1];
-		if (argc>=3) filename1=&argv[2];
-		if (argc>=4) filename1=&argv[3];
+		if (argc>=2) filename1=argv[1];
+		if (argc>=3) filename1=argv[2];
+		if (argc>=4) filename1=argv[3];
 
 		
 

@@ -56,7 +56,7 @@ clean:
 
 
 dMagnetic2:	$(OBJFILES)
-	$(CC) $(CFLAGS) -o dMagnetic2 $(OBJFILES) -ldmagnetic2_loader -ldmagnetic2_engine -ldmagnetic2_graphics
+	$(CC) $(CFLAGS) -o dMagnetic2 $(OBJFILES) $(LDPATH) -ldmagnetic2_loader -ldmagnetic2_engine -ldmagnetic2_graphics
 
 .c.o:
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(CFLAGS_EXTRA) $(INCFLAGS) -c -o $@ $<
