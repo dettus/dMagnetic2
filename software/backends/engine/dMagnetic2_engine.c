@@ -271,18 +271,18 @@ int dMagnetic2_engine_get_regs(void *pHandle,unsigned int* pPcr,unsigned int* pS
 	retval=DMAGNETIC2_OK;
 	if (pPcr!=NULL)
 	{
-		pPcr=(unsigned int)pThis->vm68k.pcr;
+		*pPcr=(unsigned int)pThis->game_context.vm68k.pcr;
 	}
 	if (pSr!=NULL)
 	{
-		pSr=(unsigned int)pThis->vm68k.sr;
+		*pSr=(unsigned int)pThis->game_context.vm68k.sr;
 	}
 	if (pAregs!=NULL)
 	{
 		int i;
 		for (i=0;i<8;i++)
 		{
-			pAregs[i]=(unsigned int)pThis->vm68k.a[i];
+			pAregs[i]=(unsigned int)pThis->game_context.vm68k.a[i];
 		}
 	}
 
@@ -291,7 +291,7 @@ int dMagnetic2_engine_get_regs(void *pHandle,unsigned int* pPcr,unsigned int* pS
 		int i;
 		for (i=0;i<8;i++)
 		{
-			pAregs[i]=(unsigned int)pThis->vm68k.a[i];
+			pDregs[i]=(unsigned int)pThis->game_context.vm68k.d[i];
 		}
 	}
 
