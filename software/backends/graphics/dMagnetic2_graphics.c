@@ -47,7 +47,7 @@ typedef	struct _tHandle_graphics
 int dMagnetic2_graphics_getsize(int *pSize_handle,int *pSize_tmpbuf)
 {
 	*pSize_handle=sizeof(tHandle_graphics);
-	*pSize_tmpbuf=16384;			// TODO: how much is really needed?
+	*pSize_tmpbuf=22400;		// This is the size of the apple ii canvas. TODO: how much is really needed?
 	return DMAGNETIC2_OK;
 }
 
