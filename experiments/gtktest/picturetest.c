@@ -51,7 +51,6 @@ typedef struct _tHandle
 	tdMagnetic2_canvas_small canvas_small;
 
 	void *pGfxHandle;
-	void *pTmpBuf;
 	int picnum;
 	unsigned char pGfxBuf[1<<22];
 
@@ -219,16 +218,14 @@ int main(int argc,char** argv)
 	void *pHandle;
 	int retval;
 	int size_handle;
-	int size_tmpbuf;
 	FILE *f;
 	int gfxsize;
 	memset(&handle,0,sizeof(tHandle));
 
-	retval=dMagnetic2_graphics_getsize(&size_handle,&size_tmpbuf);
+	retval=dMagnetic2_graphics_getsize(&size_handle);
 	handle.pGfxHandle=malloc(size_handle);
-	handle.pTmpBuf=malloc(size_tmpbuf);
 
-	retval=dMagnetic2_graphics_init(handle.pGfxHandle,handle.pTmpBuf);
+	retval=dMagnetic2_graphics_init(handle.pGfxHandle);
 	printf("loading guild.gfx\n");	
 	f=fopen("guild.gfx","rb");
 	gfxsize=fread(handle.pGfxBuf,sizeof(char),sizeof(handle.pGfxBuf),f);

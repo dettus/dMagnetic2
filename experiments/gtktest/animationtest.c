@@ -58,8 +58,6 @@ typedef struct _tdMagneticHandle
 {
 	void *pGfxHandle;
 	int gfxhandlesize;
-	void *pTmpBuf;
-	int tmpsize;
 	unsigned char pGfxBuf[1<<22];
 	int gfxsize;
 	int picnum;
@@ -78,16 +76,14 @@ int dMagnetic_start(void* handle)
 	tdMagneticHandle* pThis=(tdMagneticHandle*)handle;
 	int retval;
 
-	retval=dMagnetic2_graphics_getsize(&(pThis->gfxhandlesize),&(pThis->tmpsize));
+	retval=dMagnetic2_graphics_getsize(&(pThis->gfxhandlesize));
 	if (retval==DMAGNETIC2_OK)
 	{
 		pThis->pGfxHandle=malloc(pThis->gfxhandlesize);
-		pThis->pTmpBuf=malloc(pThis->tmpsize);
 
 		memset(pThis->pGfxHandle,0,pThis->gfxhandlesize);
-		memset(pThis->pTmpBuf,0,pThis->tmpsize);
 
-		retval=dMagnetic2_graphics_init(pThis->pGfxHandle,pThis->pTmpBuf);
+		retval=dMagnetic2_graphics_init(pThis->pGfxHandle);
 	}
 	return retval;	
 }

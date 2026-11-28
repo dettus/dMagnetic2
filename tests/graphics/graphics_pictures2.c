@@ -37,9 +37,7 @@ char xpmbuf[1<<20];
 int main(int argc,char** argv)
 {
 	int size_handle;
-	int size_tmpbuf;
 	void *handle;
-	void *tmpbuf;
 	int gfxsize;
 	int retval;
 	int picnum;
@@ -56,17 +54,16 @@ int main(int argc,char** argv)
 	}
 
 
-	retval=dMagnetic2_graphics_getsize(&size_handle,&size_tmpbuf);
+	retval=dMagnetic2_graphics_getsize(&size_handle);
 	if (retval!=DMAGNETIC2_OK)
 	{
 		return retval;
 	}
-	printf("allocating %d bytes for the handle and %d bytes for the tmpbuf\n",size_handle,size_tmpbuf);
+	printf("allocating %d bytes for the handle\n",size_handle);
 	handle=malloc(size_handle);
-	tmpbuf=malloc(size_tmpbuf);
 
 	printf("initializing backend\n");
-	retval=dMagnetic2_graphics_init(handle,tmpbuf);
+	retval=dMagnetic2_graphics_init(handle);
 	if (retval!=DMAGNETIC2_OK)
 	{
 		printf("FAIL!");
