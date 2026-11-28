@@ -33,25 +33,24 @@
 #include <stdio.h>
 
 #define	MAGICNUM	0xbc412ef9
-
-
 #define	MAX_GFX_SIZE	2534116		// wonder.gfx has 2534113 bytes
+#define	MAX_TMP_SIZE	22400		// This is the size of the apple ii canvas. TODO: how much is really needed?
 typedef	struct _tHandle_graphics
 {
 	unsigned int	magic;
 	tdMagnetic2_picture_handle hPicture;
 	tdMagnetic2_animations_handle hAnimations;
+	unsigned char tmpbuf[MAX_TMP_SIZE];
 } tHandle_graphics;
 
 
-int dMagnetic2_graphics_getsize(int *pSize_handle,int *pSize_tmpbuf)
+int dMagnetic2_graphics_getsize(int *pSize_handle)
 {
 	*pSize_handle=sizeof(tHandle_graphics);
-	*pSize_tmpbuf=22400;		// This is the size of the apple ii canvas. TODO: how much is really needed?
 	return DMAGNETIC2_OK;
 }
 
-int dMagnetic2_graphics_init(void *pHandle,void *pTmpBuf)
+int dMagnetic2_graphics_init(void *pHandle)
 {
 	int retval;
 	tHandle_graphics* pThis=(tHandle_graphics*)pHandle;
@@ -61,7 +60,7 @@ int dMagnetic2_graphics_init(void *pHandle,void *pTmpBuf)
 	}
 	memset(pThis,0,sizeof(tHandle_graphics));
 	pThis->magic=MAGICNUM;
-	retval=dMagnetic2_pictures_init(&(pThis->hPicture),pTmpBuf);
+	retval=dMagnetic2_pictures_init(&(pThis->hPicture),pThis->tmpbuf);
 	if (retval!=DMAGNETIC2_OK)
 	{
 		return retval;

@@ -23,7 +23,6 @@
 // CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 // OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 #include "dMagnetic2_loader.h"
 #include "dMagnetic2_loader_shared.h"
 
@@ -61,14 +60,14 @@ const char *dMagnetic2_game_sources[10]={
 	"Apple II"
 };
 
-#define	MAX_TMP_SIZE	(1<<20)		// TODO. c64: 2*174848 bytes+1. archimedes: 819200+1. appleii: 3*232960+1
-
+//#define	MAX_TMP_SIZE	(1<<20)		// TODO. c64: 2*174848 bytes+1. archimedes: 819200+1. appleii: 3*232960+1
+#define	MAX_TMP_SIZE	(819200+1)	//  c64: 2*174848 bytes+1. archimedes: 819200+1. appleii: 3*232960+1
 #define	MAGIC		0xfb328c12
 
 typedef struct _tdMagnetic2_loader_handle
 {
 	unsigned int magic;
-	unsigned char *pTmpBuf;
+	unsigned char tmpbuf[MAX_TMP_SIZE];
 } tdMagnetic2_loader_handle;
 
 #include <stdlib.h>
@@ -76,7 +75,7 @@ typedef struct _tdMagnetic2_loader_handle
 #include "dMagnetic2_errorcodes.h"
 #include "dMagnetic2_loader.h"
 
-int dMagnetic2_loader_getsize(int *size_handle,int *size_tmpbuf)
+int dMagnetic2_loader_getsize(int *size_handle)
 {
 	int max;
 	int size_tmp;
@@ -122,11 +121,10 @@ int dMagnetic2_loader_getsize(int *size_handle,int *size_tmpbuf)
 	{
 		max=size_tmp;
 	}
-	*size_tmpbuf=max;
-	
+	if (max>MAX_TMP_SIZE) return DMAGNETIC2_ERROR_BUFFER_TOO_SMALL;
 	return DMAGNETIC2_OK;
 }
-int dMagnetic2_loader_init(void *pHandle,void* pTmpBuf)
+int dMagnetic2_loader_init(void *pHandle)
 {
 	tdMagnetic2_loader_handle* pThis=(tdMagnetic2_loader_handle*)pHandle;
 	if (pThis==NULL)
@@ -135,7 +133,6 @@ int dMagnetic2_loader_init(void *pHandle,void* pTmpBuf)
 	}
 	memset(pThis,0,sizeof(tdMagnetic2_loader_handle));
 	pThis->magic=MAGIC;
-	pThis->pTmpBuf=(unsigned char*)pTmpBuf;
 
 	return DMAGNETIC2_OK;
 }
@@ -159,27 +156,27 @@ int dMagnetic2_loader(void *pHandle,char* filename1,char* filename2,char* filena
 
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_appleii(filename1,filename2,filename3,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
+		retval=dMagnetic2_loader_appleii(filename1,filename2,filename3,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_archimedes(filename1,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
+		retval=dMagnetic2_loader_archimedes(filename1,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_atarixl(filename1,filename2,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
+		retval=dMagnetic2_loader_atarixl(filename1,filename2,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_c64(filename1,filename2,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
+		retval=dMagnetic2_loader_c64(filename1,filename2,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_dsk(filename1,filename2,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,0,nodoc);
+		retval=dMagnetic2_loader_dsk(filename1,filename2,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,0,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_dsk(filename1,filename2,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,1,nodoc);
+		retval=dMagnetic2_loader_dsk(filename1,filename2,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,1,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
@@ -187,11 +184,11 @@ int dMagnetic2_loader(void *pHandle,char* filename1,char* filename2,char* filena
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_msdos(filename1,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
+		retval=dMagnetic2_loader_msdos(filename1,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta,nodoc);
 	}
 	if (retval==DMAGNETIC2_UNKNOWN_SOURCE)
 	{
-		retval=dMagnetic2_loader_mw(filename1,pThis->pTmpBuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta);
+		retval=dMagnetic2_loader_mw(filename1,pThis->tmpbuf,MAX_TMP_SIZE,pMagBuf,pGfxBuf,pMeta);
 	}
 	switch(pMeta->game)
 	{

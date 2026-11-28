@@ -41,9 +41,7 @@ int main(int argc,char** argv)
 	tdMagnetic2_game_meta	meta;
 
 	void* hLoader;
-	void* pTmpBuf;
 	int size_handle;
-	int size_tmpbuf;
 	int retval;
 	FILE *f;
 
@@ -64,7 +62,7 @@ int main(int argc,char** argv)
 	}
 
 	printf("  ;Filename1;Filename2;Filename3;");
-	printf("malloc_size handle;malloc_size tmpbuf;");
+	printf("malloc_size handle;");
 	printf("retval;game_name;source_name;version;magsize;gfxsize;pass/fail\n");
 	printf("CSV;");
 	if (filename1!=NULL) printf("%s;",filename1); else printf(";");
@@ -72,17 +70,15 @@ int main(int argc,char** argv)
 	if (filename3!=NULL) printf("%s;",filename3); else printf(";");
 
 	
-	retval=dMagnetic2_loader_getsize(&size_handle,&size_tmpbuf);
+	retval=dMagnetic2_loader_getsize(&size_handle);
 	if (retval!=DMAGNETIC2_OK)
 	{
 		return 1;
 	}
 	hLoader=malloc(size_handle);
 	printf("%d;",size_handle);
-	pTmpBuf=malloc(size_tmpbuf);
-	printf("%d;",size_tmpbuf);
 
-	retval=dMagnetic2_loader_init(hLoader,pTmpBuf);
+	retval=dMagnetic2_loader_init(hLoader);
 	if (retval!=DMAGNETIC2_OK)
 	{
 		return 1;
@@ -104,8 +100,6 @@ int main(int argc,char** argv)
 	printf("\n");
 	if (retval==DMAGNETIC2_OK)
 	{
-
-		
 		printf("GAME>     [%s]\n",meta.game_name);
 		printf("SOURCE>   [%s]\n",meta.source_name);
 		printf("VERSION>  [%d]\n",meta.version);

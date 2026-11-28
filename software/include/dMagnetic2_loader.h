@@ -27,6 +27,9 @@
 #ifndef	DMAGNETIC2_LOADER_H
 #define	DMAGNETIC2_LOADER_H
 
+#define	DMAGNETIC2_MAX_MAGSIZE		183916		// Wonderland.rsc
+#define	DMAGNETIC2_MAX_GFXSIZE		2534113		//wonderland.gfx
+
 typedef	enum _edMagnetic2_game
 {
 	DMAGNETIC2_GAME_NONE=0,
@@ -57,8 +60,6 @@ typedef enum _edMagnetic2_source
 
 
 
-#define	DMAGNETIC2_MAX_MAGSIZE		(1<<20)		// TODO
-#define	DMAGNETIC2_MAX_GFXSIZE		(4<<20)		// TODO
 
 typedef struct _tdMagnetic2_game_meta
 {
@@ -71,8 +72,8 @@ typedef struct _tdMagnetic2_game_meta
 	char source_name[32];
 } tdMagnetic2_game_meta;
 
-int dMagnetic2_loader_getsize(int * size_handle,int* size_tmpbuf);
-int dMagnetic2_loader_init(void *pHandle,void *pTmpBuf);
+int dMagnetic2_loader_getsize(int * size_handle);
+int dMagnetic2_loader_init(void *pHandle);
 //TODO: int dMagnetic2_loader_check_game(void *pHandle,char* filename1,char* filename2,char* filename3,tdMagnetic2_game_meta *pMeta);
 int dMagnetic2_loader(void *pHandle,char* filename1,char* filename2,char* filename3,unsigned char* pMagBuf, unsigned char* pGfxBuf,tdMagnetic2_game_meta *pMeta,int nodoc);
 #endif

@@ -32,8 +32,11 @@
 #define	DMAGNETIC2_GRAPHICS_MAX_WIDTH	640
 #define	DMAGNETIC2_GRAPHICS_MAX_HEIGHT	480
 #define	DMAGNETIC2_GRAPHICS_MAX_PIXELS	(DMAGNETIC2_GRAPHICS_MAX_WIDTH*DMAGNETIC2_GRAPHICS_MAX_HEIGHT)
-
 #define	DMAGNETIC2_PICTURE_BITS_PER_RGB_CHANNEL	10
+#define	DMAGNETIC2_PICTURE_RGB_CHANNEL_MASK	((1<<(DMAGNETIC2_PICTURE_BITS_PER_RGB_CHANNEL))-1)
+#define	DMAGNETIC2_PICTURE_GET_RED(rgb)		(((rgb)>> (2*(DMAGNETIC2_PICTURE_BITS_PER_RGB_CHANNEL))&(DMAGNETIC2_PICTURE_RGB_CHANNEL_MASK)))
+#define	DMAGNETIC2_PICTURE_GET_GREEN(rgb)	(((rgb)>> (1*(DMAGNETIC2_PICTURE_BITS_PER_RGB_CHANNEL))&(DMAGNETIC2_PICTURE_RGB_CHANNEL_MASK)))
+#define	DMAGNETIC2_PICTURE_GET_BLUE(rgb)	(((rgb)>> (0*(DMAGNETIC2_PICTURE_BITS_PER_RGB_CHANNEL))&(DMAGNETIC2_PICTURE_RGB_CHANNEL_MASK)))
 
 // The RGB values are 10 bit wide. 
 // red = 29..20
@@ -66,8 +69,8 @@ typedef struct _tdMagnetic2_canvas_large
 
 
 // API functions for initialization
-int dMagnetic2_graphics_getsize(int *pSize_handle,int *pSize_tmpbuf);
-int dMagnetic2_graphics_init(void *pHandle,void *pTmpBuf);
+int dMagnetic2_graphics_getsize(int *pSize_handle);
+int dMagnetic2_graphics_init(void *pHandle);
 int dMagnetic2_graphics_set_gfx(void *pHandle,unsigned char* pGfxBuf,int gfxsize);
 
 // API functions for drawing
